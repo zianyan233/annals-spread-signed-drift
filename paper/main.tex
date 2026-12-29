@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={A signed drift for minimum weight in spread hypergraphs},pdfauthor={Yuanhongde Wang}}
+\setlength{\textwidth}{6.4in}
+\setlength{\oddsidemargin}{.05in}
+\setlength{\textheight}{9.0in}
+\setlength{\topmargin}{-.65in}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\title{A signed drift for minimum weight\\in spread hypergraphs}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give another proof of the known minimum-weight theorem of Frankston,
+Kahn, Narayanan and Park. For rank at most $\ell$ and spread parameter
+$\kappa$, the minimum sum of independent uniform vertex costs
+has mean at most $12\ell/\kappa$ and exceeds $18\ell/\kappa$
+with probability at most $(\ell+m)/2^m$, where
+$m=\lfloor\sqrt\ell\rfloor$. We use the union coupling from
+the spread lemma. Instead of discarding large residuals, we
+bound an exponential moment of twice the new size minus the old
+size. The negative term cancels the growth of an overlap
+generating function arising from the product of two likelihoods. Retaining a whole edge as a mark lets us sum
+these bounds on a single edge even though the coupling changes the
+edge at each round. No final covering step is needed. Lean verifies the finite rational
+estimates under explicit node hypotheses; the continuous model and
+limiting argument are proved here on paper.
+\end{abstract}
+
+\section{Statement and source}
+Let $X$ be finite, $\ell\ge0$, and $\HH$ a finite nonempty multiset of
+subsets of $X$, each of size at most $\ell$. For $\kappa>0$, the spread
+hypothesis is
+\[
+ \frac{\#\{H\in\HH:T\subseteq H\}}{|\HH|}\le \kappa^{-|T|}
+ \qquad(T\subseteq X),
+\]
+counting occurrences in both numerator and denominator.
+An edge label always means an occurrence, even if several labels
+specify the same subset. For independent
+uniform $[0,1]$ costs $U_x$ put
+\[
+ Z=\min_{H\in\HH}\sum_{x\in H} U_x .
+\]
+Theorem 1.7 of Frankston, Kahn, Narayanan and Park
+(FKNP)~\cite{fknp} bounds both $\E Z$ and, with high probability,
+$Z$ by $K\ell/\kappa$ for a universal $K$. This is an already proved result, not an open problem.
+We use the numbering
+of the authors' manuscript, equations (4)--(5) and Theorem 1.7,
+pp.~3--4. High probability refers to $\ell\to\infty$.
+Our $Z$ denotes their random variable $\xi_{\HH}$, not their mean $Z_{\HH}$.
+\begin{theorem}\label{thm}
+In place of the counting hypothesis, suppose a probability law $\mu$ on edges satisfies
+$\mu\{H:T\subseteq H\}\le\kappa^{-|T|}$ for all $T\subseteq X$.
+Then
+\[
+ \E Z\le \frac{12}{\kappa}\E_{H\sim\mu}|H|,\qquad
+ \PP\left(Z>\frac{18\ell}{\kappa}\right)
+ \le (\ell+m)2^{-m},\quad m=\lfloor\sqrt\ell\rfloor .
+\]
+\end{theorem}
+The uniform law on occurrences gives the full FKNP statement:
+$\E_\mu |H|\le\ell$ and $(\ell+m)2^{-m}\to0$ as $\ell\to\infty$.
+In particular $K=18$ works simultaneously for both assertions,
+even when $\kappa$ varies.
+The assertion concerns uniform costs, not the subsequent comment
+in FKNP about exponential costs. The general law and the estimates are our formulation,
+not a claim of priority or sharpness.
+
+\section{A one-round inequality}
+We use a conditional copy given a union, as in the construction
+discussed by Tao~\cite{tao} and the posterior formulation of
+Mossel, Niles-Weed, Sun and Zadik~\cite{bayes}. We do not invoke
+the entropy argument in Tao's post; see Section~\ref{compare}.
+A mark $a$ has a finite law $\pi$ and carries a set $S_a\subseteq X$.
+Several marks may carry the same set. Assume
+$\PP(T\subseteq S_a)\le\kappa^{-|T|}$ for every $T$.
+Draw $a$ and, independently, a Bernoulli $p$ subset $W$
+(each coordinate is included independently with probability $p$).
+Observe $Y=S_a\cup W$ and draw a mark $b$ from the conditional
+law of $a$ given $Y$, using fresh randomness. Thus $a,b$ are
+conditionally independent copies given $Y$ and $b$ has law $\pi$.
+The latter assertion is \emph{not} conditional on $W$.
+In particular, conditioning on $Y$ resamples the whole mark, even
+when different marks give the same set.
+We have
+\begin{equation}\label{inc}
+ S_b\setminus W\subseteq S_a\cap S_b .
+\end{equation}
+
+\begin{lemma}\label{drift}
+If $0<p<1$ and $p\kappa\ge 16/3$, then
+\[
+ \E 2^{2|S_b\setminus W|-|S_b|}
+ \ \le\ \E 2^{2|S_a\cap S_b|-|S_b|}\ \le\ 1.
+\]
+\end{lemma}
+\begin{proof}
+Write $Q$ for the law of $W$ and
+\[
+ L_a(y)=\ind_{S_a\subseteq y}\,p^{-|S_a|},\qquad
+ z(y)=\sum_a\pi(a)L_a(y).
+\]
+Indeed $L_a$ is the density of the union for fixed $a$ relative
+to $Q$: the coordinates in $S_a$ are forced to be present.
+Thus $Y$ has density $z$, and the posterior $P_y$ satisfies
+$z(y)P_y(a)=\pi(a)L_a(y)$, with any probability law at a null observation.
+Indeed, when $z(y)=0$ all the nonnegative terms $\pi(a)L_a(y)$
+vanish. No division by $z(y)$ is needed there.
+
+For any real function $g(b,a)$, write $I=|S_a\cap S_b|$.
+The square of the coupled average satisfies
+\begin{align}
+ (\E g(b,a))^2
+ &=\left(\E_{y\sim Q}z(y)\E_{P_y\otimes P_y}g\right)^2\notag\\
+ &\le \E_{y\sim Q}z(y)^2\E_{P_y\otimes P_y}g^2\notag\\
+ &=\E_{\pi\otimes\pi}\left[g^2\E_{y\sim Q} L_a(y)L_b(y)\right]
+ =\E_{\pi\otimes\pi}\left[g^2p^{-I}\right].
+ \label{square}
+\end{align}
+Here Jensen's inequality is applied under the null law followed by
+two posterior draws. The last identity uses
+$Q(S_a\cup S_b\subseteq y)=p^{|S_a\cup S_b|}$.
+In particular the last pair of marks is now \emph{independent}.
+
+Choose $g=4^I2^{-|S_b|}$. Holding $b$ fixed on the right of
+\eqref{square}, set $t=16/p$. Expansion gives
+\begin{align*}
+ \E_{a\sim\pi} t^I
+ &=\sum_{T\subseteq S_b}(t-1)^{|T|}\PP_{a\sim\pi}(T\subseteq S_a)\\
+ &\le (1+t/\kappa)^{|S_b|}\le 4^{|S_b|}.
+\end{align*}
+For each vertex in $S_b$ the factor is
+$1+(t-1)\ind_{x\in S_a}$, and the intermediate bound before
+rounding up is $(1+(t-1)/\kappa)^{|S_b|}$.
+Indeed $t>1$, and $16/(p\kappa)\le3$. This cancels
+$4^{-|S_b|}$ from $g^2$, even for empty sets.
+The first inequality of the lemma follows from \eqref{inc}.
+\end{proof}
+
+\section{Keeping the same edge for all charges}
+Assume $\kappa>6$ and put $p=6/\kappa$.
+Take independent Bernoulli $p$ subsets $W_1,\ldots,W_s$ for
+any finite horizon $s$. Put $V_i=\bigcup_{j=1}^i W_j$ with
+$V_0=\varnothing$. The following is a joint-law statement, not a
+claim that the sampled marks form a nested sequence.
+\begin{lemma}\label{path}
+One can couple an edge $H$ of law $\mu$ with the rounds so that
+$N_i=|H\setminus V_i|$ satisfies
+\begin{equation}\label{bill}
+ \E 2^{2N_{i+1}-N_i}\le 1\qquad(0\le i<s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At time zero draw an edge of law $\mu$.
+Inductively, conditional on a history $w_1,\ldots,w_i$,
+the current mark is a whole edge with conditional law $\pi$.
+Require that its residual $S_a=a\setminus V_i$ be spread with
+the original parameter under $\pi$. This holds initially.
+Apply the one-round construction, using the current mark for $a$
+and fresh $W_{i+1}$ for $W$. Retain the entire edge $b$.
+
+For fixed old history and fixed new noise $W=w$, the old mark
+still has law $\pi$ by independence. By \eqref{inc} the new
+residual is contained in the old one. Thus for every $T$,
+\[
+ \PP(T\subseteq S_b\setminus w\mid h,W=w)
+ \le \PP(T\subseteq S_a\mid h,W=w)
+ =\pi\{a:T\subseteq S_a\}\le\kappa^{-|T|},
+\]
+where $h$ denotes the old history. This proves conditional spread
+without asserting that $b$ has law $\pi$ at this child.
+On the other hand, averaging over the new noise, $b$ has law
+$\pi$ given just the old history. Therefore
+\[
+ (W_1,\ldots,W_i,b)\ \stackrel{\rm law}{=}\ (W_1,\ldots,W_i,a).
+\]
+In detail, let $\pi_{h,w}$ be the law of the replacement at the
+child of the history $h$ with new noise $w$. For every test $f$ on
+whole edges, the posterior identity gives
+\begin{equation}\label{retain}
+ \sum_w Q(w)\pi_{h,w}(f)
+ =\sum_y Q(y)z(y)P_y(f)
+ =\sum_b \pi(b) f(b)\sum_y Q(y)L_b(y)=\pi(f).
+\end{equation}
+All quantities in the middle refer to the current history $h$.
+Iterating \eqref{retain} backwards from depth $s$ shows that the
+terminal mark, given any noise prefix, has the mark law at that
+node. Thus one may test any earlier charge using the terminal
+mark. In the new charge, $|S_b|$ is the size \emph{before} this
+round for the replacement $b$, not for $a$. Hence
+Lemma~\ref{drift}, averaged over old histories, supplies exactly
+the new estimate. This proves \eqref{bill} for the final edge and
+preserves its initial marginal. Explicitly, for any function $f$ of a prefix
+of length $j$ and one mark, summing out the last $s-j$ rounds gives
+\[
+ \E f(W_1,\ldots,W_j,H)
+ =\sum_{h=(w_1,\ldots,w_j)}\Big(\prod_{t=1}^j Q(w_t)\Big)
+       \sum_b\pi_h(b) f(h,b).
+\]
+For the charge at $i$ use $j=i+1$ and evaluate both sizes on $b$.
+No conditional distribution given a future choice of $H$ has
+been substituted for a prior.
+\end{proof}
+
+\paragraph{Why support alone would not suffice.}
+Take one vertex $x$, marks $\varnothing,\{x\}$ with probabilities
+$7/8,1/8$, and $\kappa=8$, $p=3/4$. Given that $W_1$ hits $x$,
+the posterior used to draw the replacement assigns $\{x\}$
+probability $(1/8)/(1/8+(7/8)p)=4/25$. Both residuals are now
+empty. The first charge $2^{2N_1-N_0}$ has conditional mean
+$23/25$. Resetting the mark at this node to the initial law would
+keep even the same support and identically empty residuals but
+change this mean to $15/16$. Thus neither support nor conditional
+spread justifies forgetting which whole edge a residual came from.
+
+\section{From counts to cost}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+If $\kappa\le6$, compare with a random edge independent of the
+costs: $\E Z\le\E_\mu |H|/2$, and $Z\le\ell$ deterministically.
+If there is an empty edge, $Z=0$; this covers $0\le\ell<1$.
+Otherwise $\ell\ge1$. For $\kappa>6$ without an empty edge use
+Lemma~\ref{path}. To realize the rounds with the given cost law,
+let $J_x$ be the first hit of $x$, or $s+1$ if absent. Conditional
+on all the rounds, draw $U_x$ independently and uniformly on
+\[
+ [1-(1-p)^{j-1},1-(1-p)^j]\quad(J_x=j\le s),
+\]
+using $[1-(1-p)^s,1]$ if absent. Use extra random variables independent of the edge selection.
+The interval lengths are exactly
+the probabilities of the labels $J_x$, which are independent across
+coordinates. Thus the unconditional costs have the prescribed
+product law. A hit in round $j$ costs at most $jp$ and contributes
+to exactly $j$ counts before round $s$ ends. Consequently
+\begin{equation}\label{area}
+ Z\le\sum_{x\in H}U_x\le p\sum_{i=0}^{s-1}N_i+N_s .
+\end{equation}
+A vertex not yet hit is covered by the terminal charge, even
+when $sp$ is small.
+
+By Jensen's inequality in \eqref{bill}, $2\E N_{i+1}\le\E N_i$.
+Hence $\E Z\le (2p+2^{-s})\E_\mu|H|$. Let $s\to\infty$;
+the left side has the same value for every horizon.
+No consistency of the terminal edges across horizons is needed.
+
+For the tail, first let $m$ be any positive integer and take $s=m$.
+By Markov's inequality,
+$\PP(N_m\ne0)\le\ell 2^{-m}$, and the probability that
+any $D_i=2N_{i+1}-N_i$ is at least $m$ is at most $m2^{-m}$.
+On the complementary event the identity
+\[
+ \sum_{i=0}^{m-1}N_i=2N_0-2N_m+\sum_{i=0}^{m-1}D_i
+\]
+bounds the area by $2\ell+m^2$. Thus
+$\PP(Z>p(2\ell+m^2))\le(\ell+m)2^{-m}$. Now put
+$m=\lfloor\sqrt\ell\rfloor$, so $2\ell+m^2\le3\ell$.
+This yields the stated tail. These estimates only use marginal
+moments; in particular we do not multiply conditional bounds
+along a path selected with hindsight.
+\end{proof}
+
+\section{Comparison with previous proofs}\label{compare}
+
+\paragraph{Tracing one witness.}
+FKNP~\cite{fknp}, Section 4 of the author manuscript, reduce to
+uniform edges and expose blocks in cost order. They already trace
+fragments back to one edge (Proposition 4.4) and sum the prices
+of its layers by differences of cost caps (Proposition 4.5).
+For $\kappa\ge(\log\ell)^3$ they include a final covering round
+and integrate the tail from Claim 4.2 for the mean. Below this
+range they stop when the remaining fraction is about $1/\kappa$.
+We also charge a single edge, but instead of screening for successful
+fragments we keep a probability law of total mass one. The same
+density in independent, possibly overlapping rounds works for
+all $\kappa>6$. We use different horizons for the expectation
+and the tail, not a fixed failure probability times a worst-case cost.
+
+\paragraph{Conditional copies and a correction.}
+Tao's post~\cite{tao} is a reference for the coupling idea, not
+a proof we rely on for the contraction stated in Proposition 6.
+In his reply of September 19, 2022, Tao pointed out a gap in the
+entropy proof and left the post unchanged. Given $A$ and $A\cap B$
+one can recover $A\setminus B$, not in general $B\setminus A$.
+The latter was needed in that argument. Moreover the proposition
+as stated asks only for a spread replacement with support contained
+in the original support, not equality of the mark laws. For
+\eqref{retain} we use the conditional-copy construction itself,
+not just those conclusions.
+
+Hu~\cite[Lemma 2]{hu} gives a two-chain entropy argument with
+fixed-size noise. Stoeckl~\cite[Lemma 7 and Section 3]{stoeckl}
+treats independent Bernoulli noise and obtains contraction in
+expectation by comparing entropy bounds. In the reduction of
+Lemma 5 immediately following Lemma 7, Stoeckl already conditions
+on the past, takes an identically distributed copy subject to a
+union observation, and propagates spread for the residuals.
+Neither this iteration nor the equal-law property is new here.
+Such mean contraction at a suitable fixed multiple of $1/\kappa$
+can be combined with whole-mark retention and \eqref{area} to
+bound the mean. It does not by itself give \eqref{bill}.
+
+\paragraph{Which second moment?}
+Mossel, Niles-Weed, Sun and Zadik~\cite{bayes} use the same
+posterior pair and residual inclusion. Their Theorem 2
+(preprint Theorem 2.1) controls the expected residual relative to
+the size of the original set. Their Section 2.3, Lemma 3,
+equation (12) (preprint Lemma 2.4, equation (10)), uses the same
+independent-pair weight $p^{-I}$, but only sums it on a large-overlap
+event. Their Section 2.4 also propagates conditional spread and uses
+H\"older's inequality for a product of successive size ratios.
+Here the random variable in the exponent is a difference of
+sizes measured on one terminal edge, not a ratio along a chain
+of different residuals.
+The square in \eqref{square} removes both posterior
+denominators for a general test. Instead of cutting off small
+overlaps, we retain \emph{all} overlaps and pay for their generating
+function by $4^{-|S_b|}$ inside the second moment. The size in this
+factor is chosen for the edge whose earlier costs will be carried
+forward by \eqref{retain}.
+
+A bound on a mean fraction or a fixed small probability of a large
+fraction cannot just be substituted for this estimate. For an
+abstract count of initial size $n$, retaining all $n$ points with
+probability $1/10$ and none otherwise has mean fraction $1/10$ but
+signed moment at least $2^n/10$. This tests the implication between
+bounds, not the spread hypothesis. Our claim is an alternative
+proof of a known theorem, not priority for the coupling, the
+summation of costs or the resulting estimates. Conversely the signed bound alone need
+not control a large-overlap event at a fraction below $1/2$:
+in the abstract count comparison take even $n$ and overlap
+$I=n/2$ deterministically. Then $2^{2I-n}=1$ although the overlap
+always exceeds any such fraction of $n$. Thus the two estimates are not interchangeable by rescaling.
+In particular, in the notation of~\cite[Section 2.1]{bayes},
+$\delta=(1/(p\kappa))^{1/3}$. At $p\kappa=6$ the bound
+$7\delta$ on the mean fraction exceeds one. This numerical
+observation is not the reason for the distinction: the issue is
+the type of moment, even if the fraction bound is small.
+
+\section{Verification boundary}
+The companion file \texttt{Key.lean} uses Lean 4.36.0 and its bundled Std.
+It works with normalized positive linear averages of rational
+tests. The proof of \texttt{double} uses posterior calibration
+and exchange of averages. For a repetition-free list of the
+elements of $S_b$, the \texttt{Drift.Tree} data include an ordinary
+inclusion bound for each sublist $u$:
+\[
+ \kappa^{|u|}\E_{a\sim\pi}
+ \prod_{x\in u}\ind_{x\in S_a}\le1.
+\]
+With $pr=1$ and $p\kappa=6$, the lemma \texttt{fromInclusion}
+pulls the factor $(16r)^{|u|}$ through the average and uses
+$16r\le3\kappa$. Thus \texttt{Tree.spread} supplies the scaled
+bound $3^{|u|}$ required by \texttt{expand}. Given the pair likelihood
+identity, \texttt{roundBound} proves the overlap estimate.
+The standalone one-round calculation accepts the scaled bound
+directly; the price tree specializes to $p\kappa=6$.
+
+Each node also has a prior, a conditional pair law for each
+value of the actual noise, and a posterior channel for the observation.
+Hypotheses include the child marginal, agreement of the integrated
+pair laws, monotonicity on pairs satisfying the residual size bound,
+and the likelihood and inclusion conditions at every node.
+\texttt{Tree.retain} proves \eqref{retain};
+\texttt{Tree.prefixLaw} proves preservation of arbitrary
+prefix-and-mark tests. The noise is not assumed recoverable
+from the observation. \texttt{Tree.allBills} proves the simultaneous
+moment bounds for the terminal mark, extending counts by zero
+beyond the horizon. With a supplied rational cost cap
+\eqref{area}, \texttt{Tree.finiteResult} derives both finite
+estimates at horizon $s$: the mean bound above and the tail at
+$p(2\ell+s^2)$ with probability bound $(\ell+s)2^{-s}$.
+The formal tail argument bounds the sum of exponential charges
+rather than taking a union bound.
+
+For $s^2\le\ell$, \texttt{Tree.tail18} raises the threshold to
+$3p\ell$ ($18\ell/\kappa$ at our choice of $p$).
+Separately, \texttt{spreadStep} transfers each inclusion bound at
+fixed noise, given the two branch marginals and the pointwise
+implication on supported pairs. It does not construct the tree.
+For clarity, at a concrete node $h$ take the prior to be $\pi_h$,
+the items to be fixed-order lists of residual vertices and the
+membership test to refer to those lists. For actual noise $w$ give
+the ordered pair $(b,a)$ mass
+$\pi_h(a)P_{S_a\cup w}(b)$. Its first marginal defines the child
+prior; summing over $w$ gives the mixture of posterior pairs in
+\eqref{square}. Inclusion~\eqref{inc} implies the required
+support inequality. Calibration and the unit likelihood integral
+follow from the forced-coordinate density, and exchange of
+averages is finite summation. For rational input laws and parameters,
+choose the prior on null observations to keep all these data rational.
+Histories of all finite lengths give a state space closed under
+appending any noise value.
+The Bernoulli channel, its likelihood identities, set inclusion,
+the instantiation of the node hypotheses, real costs and the
+limit are paper proofs.
+
+\paragraph{A finite price on the actual lists.}
+There is a second interface which removes the pointwise cost
+hypothesis. For a vertex $x$ let $R_0(x)=1$. Reading $w$ and
+then a suffix of length $s$, define
+\[
+ R_{s+1}(x)=
+ \begin{cases}
+ p & x\in w,\\
+ p+(1-p)R_s(x) & x\notin w ,
+ \end{cases}
+\]
+where $R_s$ uses the suffix. This gives precisely the right endpoint
+of the first-hit interval, including $1$ for no hit. Let $C_s$
+sum these prices over the terminal mark. If each child list is
+the parent list with hit vertices filtered out, a list $A$ has
+price at most $p|A|$ plus the suffix price on $A\setminus w$.
+Induction gives~\eqref{area} for $C_s$ in place of $Z$.
+Only lists of length $s$ of noise values are sampled; the Lean
+function returns zero on an exhausted noise list with time remaining
+to make the pointwise inequality total.
+
+For rational $0\le p\le1$, $\kappa>0$ and $p\kappa=6$,
+\texttt{Tree.firstHit} and \texttt{Tree.priceMean} give the cap
+and $2^s\kappa\E C_s\le(12\cdot2^s+\kappa)\E N_0$ for any $s$.
+With integer $\ell$, initial sizes at most $\ell$ and $s^2\le\ell$,
+\texttt{Tree.priceResult} also gives
+$2^s\PP(\kappa C_s>18\ell)\le\ell+s$.
+The specialization \texttt{Tree.linkedResult} uses the very same
+$p,\kappa$ as the tree and the identity $pr=1$ for its likelihood
+parameter. It requires the list filter law. The identity is a field
+of the model, not a derivation of the Bernoulli law. The identification
+of endpoint prices with the continuous coupling and hence $Z\le C_s$
+remain on paper. These rational estimates are not an end-to-end
+formalization of the probabilistic theorem.
+
+\paragraph{Eliminating the random mark.}
+Let $b_0,b_1,\ldots,b_d$ be any nonempty enumeration covering
+all labels. Put
+\[
+ M_s(w_1,\ldots,w_s)
+ =\min_{0\le j\le d}\sum_{x\in H_{b_j}}R_s(x).
+\]
+Here $H_b$ denotes the initial list at the chosen root. There is
+no posterior draw in this definition. The recursion in
+\texttt{cheapest} starts at $b_0$ and compares its running minimum
+with the remaining entries. Induction on the list proves both
+attainment and the lower-bound property (\texttt{cheapest\_spec}).
+In particular $M_s\le C_s$ on every path, even if the minimizing
+label has zero posterior mass. For tests ignoring the mark, the
+terminal average is an average of a constant. Removing it leaves
+just the successive noise averages, by induction on the depth
+(\texttt{Tree.noiseLaw}). Thus \texttt{Tree.minimumMean} and
+\texttt{Tree.minimumTail} give, under the same filter law,
+\[
+ 2^s\kappa\E_{Q^{\otimes s}} M_s
+ \le(12\cdot2^s+\kappa)\E N_0,\qquad
+ 2^s Q^{\otimes s}\{\kappa M_s>18\ell\}\le\ell+s .
+\]
+Only the second bound requires initial sizes at most $\ell$ and
+$s^2\le\ell$. These are statements about rational prices under
+the supplied noise average. For the actual intervals, $U_x\le R_s(x)$
+for every vertex simultaneously, so $Z\le M_s\le C_s$.
+This last comparison with real costs is not formalized.
+
+\paragraph{What needs to be supplied.}
+For example, the noise projection just used holds even for an
+abstract noise average that does not model independent inclusion
+of vertices. It removes dependence on the choice of terminal
+label; it cannot prove that the endpoint intervals have the correct
+lengths. Conversely, the pathwise cost inequality uses no
+probabilities at all, but without the filter law it would not
+relate prices to the counts used in the drift. These two distinct
+requirements explain the separation between the finite statements
+and the theorem about uniform costs.
+
+\section{Reproduction}
+The tested environment uses Lean 4.36.0 with its bundled Std and
+Python 3.15.2. Prepare a trusted source directory, compilers on
+\texttt{PATH}, Python import paths and a \emph{nonempty}
+\texttt{LEAN\_PATH} pointing to the installed Lean library
+before running \texttt{sh verify.sh} from the source root.
+For this setting the check prepends the current directory to
+the supplied Lean path and runs
+\begin{verbatim}
+lean --version
+lean -j1 Key.lean
+python3 -B check.py
+\end{verbatim}
+The version is printed, not enforced. The search paths and Std
+installation are not authenticated; the Python flag suppresses
+bytecode writes, not environment imports. Use a clean, trusted
+environment. The proof imports only Std. The 36 axiom reports
+use only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+Do not rely on the behaviour of a wrapper with an empty or unset
+\texttt{LEAN\_PATH}. The source guard rejects it; the portable
+Lake wrapper instead calls \texttt{lake env} to obtain a path
+and re-enters the check. That branch may resolve dependencies,
+including a Git requirement for Mathlib in the package manifest.
+It is not part of the tested procedure. No offline guarantee
+is made for an unprepared environment.
+
+The separate standard-library regression enumerates finite
+probability spaces with rational masses. It checks union likelihoods,
+null observations, the one-vertex countercheck, repeated labels,
+the boundary $p\kappa=16/3$, projections onto all prefixes and
+both price calculations. It is not a proof. The PDF is built
+separately with Tectonic 0.17.0:
+\begin{verbatim}
+tectonic --only-cached --untrusted paper/main.tex
+\end{verbatim}
+
+\begin{thebibliography}{9}\small
+\bibitem{fknp}
+K. Frankston, J. Kahn, B. Narayanan and J. Park.
+\href{https://doi.org/10.4007/annals.2021.194.2.2}{Thresholds versus
+fractional expectation-thresholds}.
+\emph{Annals of Mathematics} 194(2) (2021), 475--495.
+\href{https://sites.math.rutgers.edu/~narayanan/pdf/frac_thresh.pdf\#page=4}{Author manuscript}, Theorem 1.7 and Section 4.
+\bibitem{hu}
+L. Hu. \href{https://theorydish.blog/2021/05/19/entropy-estimation-via-two-chains-streamlining-the-proof-of-the-sunflower-lemma/}{Entropy estimation via two chains: streamlining the proof of the sunflower lemma}.
+\emph{Theory Dish}, May 19, 2021, Lemma 2.
+\bibitem{bayes}
+E. Mossel, J. Niles-Weed, N. Sun and I. Zadik.
+\href{https://doi.org/10.1002/rsa.70008}{A Bayesian proof of the spread lemma}.
+\emph{Random Structures \& Algorithms} 66 (2025), e70008.
+\href{https://arxiv.org/pdf/2209.11347\#page=2}{Preprint: A second moment proof of the spread lemma}, Section 2.
+\bibitem{stoeckl}
+M. Stoeckl. \href{https://mstoeckl.com/notes/research/sunflower_notes.html}{Lecture notes on recent improvements for the sunflower lemma}.
+Revised May 2022, Sections 1 and 3.
+\bibitem{tao}
+T. Tao. \href{https://terrytao.wordpress.com/2020/07/20/the-sunflower-lemma-via-shannon-entropy/}{The sunflower lemma via Shannon entropy}.
+\emph{What's new}, July 20, 2020, Proposition 6 and author's
+reply of September 19, 2022, 8:26 pm, on the gap in the proof.
+\end{thebibliography}
+\end{document}

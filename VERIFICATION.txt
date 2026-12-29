@@ -1,0 +1,63 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Drift.Tree.minimumMean {α σ Y τ : Type} (T : Tree τ Y σ α) (hit : Y → α → Bool)
+  (keep : ∀ (s : τ) (w : Y) (b : σ), T.items (T.child s w) b = List.filter (fun x => !hit w x) (T.items s b)) (s : τ)
+  (n : Nat) (b : σ) (cs : List σ) (covers : ∀ (x : σ), x ∈ b :: cs) :
+  2 ^ n * T.kappa * (iid T.noise n).ev (T.minPrice hit s n b cs) ≤
+    (2 ^ n * 12 + T.kappa) * (T.prior s).ev fun x => ↑(T.size s x)
+Drift.Tree.minimumTail {α σ Y τ : Type} (T : Tree τ Y σ α) (hit : Y → α → Bool)
+  (keep : ∀ (s : τ) (w : Y) (b : σ), T.items (T.child s w) b = List.filter (fun x => !hit w x) (T.items s b)) (s : τ)
+  (n l : Nat) (small : n * n ≤ l) (start : ∀ (x : σ), T.size s x ≤ l) (b : σ) (cs : List σ)
+  (covers : ∀ (x : σ), x ∈ b :: cs) :
+  (2 ^ n * (iid T.noise n).ev fun ws => fail (T.kappa * T.minPrice hit s n b cs ws) (18 * ↑l)) ≤ ↑l + ↑n
+'Drift.cheapest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.noiseLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.min_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.minimumMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.minimumTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Drift.Tree.linkedResult {α σ Y τ : Type} (T : Tree τ Y σ α) (hit : Y → α → Bool)
+  (keep : ∀ (s : τ) (w : Y) (b : σ), T.items (T.child s w) b = List.filter (fun x => !hit w x) (T.items s b)) (s : τ)
+  (n l : Nat) (small : n * n ≤ l) (start : ∀ (b : σ), T.size s b ≤ l) :
+  have a := (T.prior s).ev fun b => ↑(T.size s b);
+  have C := T.upperCost hit s T.density n;
+  2 ^ n * T.kappa * (T.run s n).ev C ≤ (2 ^ n * 12 + T.kappa) * a ∧
+    (2 ^ n * (T.run s n).ev fun v => fail (T.kappa * C v) (18 * ↑l)) ≤ ↑l + ↑n
+'Drift.pullScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.product_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.scalePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.fromInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.linkedResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.endpoint_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.price_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.firstHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.priceMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.priceResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.roundBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.expense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.prefixLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.allBills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.finiteResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.Tree.tail18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.spreadStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+d, steps, leaves, nulls, mean, minimum mean: 0 2 1 0 0 0
+d, steps, leaves, nulls, mean, minimum mean: 1 3 8 0 2073010907/21892825600 0
+d, steps, leaves, nulls, mean, minimum mean: 2 3 64 0 237800209/1399264900 0
+d, steps, leaves, nulls, mean, minimum mean: 2 0 1 0 1/4 0
+d, steps, leaves, nulls, mean, minimum mean: 3 2 64 0 461597974251186998307404441139/13112908923957742107676538470400 0
+d, steps, leaves, nulls, mean, minimum mean: 7 1 128 1 34726063/40353607 4941259/5764801
+Exact checks passed.
+exit=0
