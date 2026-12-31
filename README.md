@@ -1,5 +1,7 @@
 # A signed drift for minimum weight in spread hypergraphs
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25834937)
+
 **Independent preprint · 2026-12-30** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 Another proof of the known [Frankston–Kahn–Narayanan–Park Theorem 1.7](https://sites.math.rutgers.edu/~narayanan/pdf/frac_thresh.pdf#page=4). For any finite nonempty ℓ-bounded multihypergraph, any κ>0 and any edge law μ with μ{H:T⊆H}≤κ^(−|T|) for every vertex subset T, under independent uniform [0,1] vertex costs the minimum Z satisfies E Z≤12 Eμ|H|/κ and P(Z>18ℓ/κ)≤(ℓ+m)2^(−m), m=floor(√ℓ). Uniform sampling of occurrences gives the original theorem, including high probability as ℓ grows with κ allowed to vary. We use the known conditional-copy iteration with an untruncated signed exponential moment on the terminal edge. No priority claim. Lean checks finite rational endpoint minima under explicit tree hypotheses, not the continuous theorem end to end.
